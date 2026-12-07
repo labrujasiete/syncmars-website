@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SyncMars — Privacy like it's another planet</title>
+  <meta name="description" content="SyncMars is an offline, AES-256-GCM encrypted Android vault for photos, videos, PDFs, and documents with dual-space plausible deniability.">
+  <meta name="theme-color" content="#0B1626">
+  <link rel="icon" type="image/png" href="assets/syncmars-logo.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#">
+        <img src="assets/syncmars-logo.png" alt="SyncMars logo" width="32" height="32">
+        <span class="brand-name">SyncMars</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#architecture">Architecture</a>
+        <a href="#download">Download</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Android Vault &middot; v1.0.0
+          </p>
+          <h1>Privacy like it's another planet.</h1>
+          <p class="lead">
+            SyncMars is an offline encrypted vault for Android. Keep photos, videos, PDFs, and personal documents locked on your device with AES-256-GCM encryption and two separate PIN-protected spaces.
+          </p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="downloads/SyncMars-v1.0.0.apk" download="SyncMars-v1.0.0.apk">
+              Download APK (v1.0.0)
+            </a>
+            <a class="btn-secondary" href="#download">
+              Verify SHA-256
+            </a>
+          </div>
+          <p class="hero-meta">Android 7.0+ (API 24) &middot; 55.3 MB &middot; No account required</p>
+        </div>
+
+        <aside class="spec-panel" aria-label="Technical summary">
+          <h2 class="spec-heading">Vault Specification</h2>
+          <dl class="spec-list">
+            <div class="spec-row">
+              <dt>Encryption</dt>
+              <dd><code>AES-256-GCM</code></dd>
+            </div>
+            <div class="spec-row">
+              <dt>Key Derivation</dt>
+              <dd><code>PBKDF2-HMAC-SHA256</code></dd>
+            </div>
+            <div class="spec-row">
+              <dt>Iterations</dt>
+              <dd><code>120,000</code></dd>
+            </div>
+            <div class="spec-row">
+              <dt>Network Access</dt>
+              <dd>None (no internet permission)</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Cloud Backup</dt>
+              <dd>Disabled in manifest</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Vault Spaces</dt>
+              <dd>2 isolated databases</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section id="architecture" class="section-architecture">
+      <div class="container">
+        <header class="section-header">
+          <h2>Built for quiet, local control</h2>
+          <p>
+            Every file is encrypted before it is written to storage. There are no servers, no telemetry, and no background sync.
+          </p>
+        </header>
+
+        <article class="flagship-card">
+          <div class="flagship-body">
+            <p class="card-kicker">Dual-Space Plausible Deniability</p>
+            <h3>Two independent vaults behind one lock screen</h3>
+            <p>
+              SyncMars maintains two completely separate encrypted spaces. Space 1 unlocks with your primary PIN or device biometrics. Space 2 uses its own SQLite database and 256-bit master key, and unlocks exclusively with a second PIN entered on the numeric keypad—never with biometrics.
+            </p>
+          </div>
+          <div class="flagship-diagram" aria-label="Space separation summary">
+            <div class="space-box">
+              <span class="space-label">Space 1 &middot; Primary</span>
+              <span class="space-detail">PIN 1 or Biometrics &rarr; <code>vault_s1.db</code></span>
+            </div>
+            <div class="space-box">
+              <span class="space-label">Space 2 &middot; Secondary</span>
+              <span class="space-detail">PIN 2 only (no biometrics) &rarr; <code>vault_s2.db</code></span>
+            </div>
+          </div>
+        </article>
+
+        <div class="capabilities-grid">
+          <article class="capability-item">
+            <h3>Offline by manifest</h3>
+            <p>
+              SyncMars declares no <code>INTERNET</code> permission in its Android manifest and disables system auto-backup (<code>allowBackup=false</code>). Your files never leave the device unless you export a backup yourself.
+            </p>
+          </article>
+
+          <article class="capability-item">
+            <h3>256-bit local encryption</h3>
+            <p>
+              Each file and thumbnail is encrypted with <code>AES-256-GCM</code> and a fresh 12-byte random nonce. Master keys are wrapped using <code>PBKDF2-HMAC-SHA256</code> and stored in platform secure storage.
+            </p>
+          </article>
+
+          <article class="capability-item">
+            <h3>Media &amp; document organization</h3>
+            <p>
+              Store images, videos, PDFs, and general documents inside folders. Pin favorite folders, assign custom cover images, and view encrypted media directly inside the app.
+            </p>
+          </article>
+
+          <article class="capability-item">
+            <h3>Portable encrypted backups</h3>
+            <p>
+              Export any space into a single password-protected <code>.syncmars</code> archive (<code>SMBK0001</code>). Backups stream one file at a time to handle large vaults and can be restored on another device.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="download" class="section-download">
+      <div class="container">
+        <div class="download-panel">
+          <div class="download-main">
+            <p class="card-kicker">Direct Release</p>
+            <h2>Download SyncMars for Android</h2>
+            <p class="download-summary">
+              Install the signed release APK directly. No Play Store account or tracking SDKs involved.
+            </p>
+            <div class="download-actions">
+              <a class="btn-primary" href="downloads/SyncMars-v1.0.0.apk" download="SyncMars-v1.0.0.apk">
+                Download SyncMars-v1.0.0.apk
+              </a>
+              <span class="file-meta">Version 1.0.0 &middot; 55.3 MB &middot; Android 7.0+</span>
+            </div>
+          </div>
+
+          <div class="checksum-box">
+            <div class="checksum-header">
+              <span class="checksum-label">SHA-256 Checksum</span>
+              <button type="button" class="btn-copy" id="copy-sha" data-sha="bc9ae3229ffb9cb14baff6295ce7498cf74754bf66f0f7695a966904f164db80">
+                Copy
+              </button>
+            </div>
+            <code class="checksum-value" id="sha-value">bc9ae3229ffb9cb14baff6295ce7498cf74754bf66f0f7695a966904f164db80</code>
+            <p class="install-note">
+              After downloading, open the APK on your Android device and allow installation from your browser or file manager if prompted.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>SyncMars &mdash; Offline Encrypted Vault</p>
+      <p>v1.0.0</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('copy-sha');
+      if (!btn || !navigator.clipboard) return;
+      btn.addEventListener('click', function () {
+        var sha = btn.getAttribute('data-sha');
+        navigator.clipboard.writeText(sha).then(function () {
+          btn.textContent = 'Copied';
+          setTimeout(function () {
+            btn.textContent = 'Copy';
+          }, 2000);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
